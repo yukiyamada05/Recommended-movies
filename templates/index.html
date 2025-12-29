@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>映画推薦システム</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎬 映画レコメンデーションシステム</h1>
+            <p class="subtitle">お好きな映画を選んで、あなたにぴったりの映画を見つけましょう</p>
+        </header>
+
+        <main class="main-content">
+            <!-- 映画選択セクション -->
+            <section class="selection-section" id="selectionSection">
+                <h2>お好きな映画を3つ選択してください</h2>
+
+                <div class="movie-selectors">
+                    <div class="selector-group">
+                        <label for="movie1">1つ目の映画:</label>
+                        <select id="movie1" class="movie-select">
+                            <option value="">-- 映画を選択してください --</option>
+                        </select>
+                    </div>
+
+                    <div class="selector-group">
+                        <label for="movie2">2つ目の映画:</label>
+                        <select id="movie2" class="movie-select">
+                            <option value="">-- 映画を選択してください --</option>
+                        </select>
+                    </div>
+
+                    <div class="selector-group">
+                        <label for="movie3">3つ目の映画:</label>
+                        <select id="movie3" class="movie-select">
+                            <option value="">-- 映画を選択してください --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button id="recommendBtn" class="recommend-btn">
+                    オススメ映画を表示
+                </button>
+            </section>
+
+            <!-- 結果表示セクション -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <h2>🌟 あなたへのオススメ映画</h2>
+                <div class="info-message" id="infoMessage"></div>
+                <div class="recommendations-list" id="recommendationsList">
+                    <!-- JavaScriptで動的に生成 -->
+                </div>
+                <button id="backBtn" class="back-btn">
+                    ← 映画選択に戻る
+                </button>
+            </section>
+        </main>
+
+
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-spinner"></div>
+        <p>レコメンデーションを計算中...</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+
+</html>
